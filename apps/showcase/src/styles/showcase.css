@@ -205,8 +205,8 @@
 }
 /* Principle Stash sets its own wordmark in a serif with the mascot standing in for the
    capital P, so the link is set the same way here rather than restyled to match this
-   footer — it's someone else's name. The mark carries a black outline over a cream
-   fill, which is why it needs no theme handling. */
+   footer — it's someone else's name. The mark is their robot P, one still per theme
+   as they ship it: the light one has a dark antenna, the dark one a bolder rim. */
 .ps-stash {
   font-family: ui-serif, Georgia, 'Times New Roman', serif;
   font-weight: 520;
@@ -215,13 +215,24 @@
 }
 /* Inline and baseline-aligned rather than flex-centred, which is how their own nav sets
    it: the mark sits on the baseline like a dropped capital and runs straight into
-   "rinciple". Centring it in a flex row floats it off the line instead. */
+   "rinciple". Centring it in a flex row floats it off the line instead. It is cut at
+   exactly the size it is shown (15x25 beside 16px type), one file per pixel density, so
+   it is never scaled. The letter is 1.3em; the antenna takes the image taller, and the
+   negative margin lets it rise above the line without growing the line box. */
 .ps-mascot {
   display: inline-block;
-  height: 1.3em;
-  width: auto;
+  width: 15px;
+  height: 25px;
+  margin-top: calc(1.3em - 25px);
   margin-right: 0.05em;
   vertical-align: baseline;
+}
+.ps-mascot--light,
+:root[data-theme='light'] .ps-mascot--dark {
+  display: none;
+}
+:root[data-theme='light'] .ps-mascot--light {
+  display: inline-block;
 }
 .ps-footer__copy {
   width: 100%;

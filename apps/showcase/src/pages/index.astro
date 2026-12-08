@@ -52,10 +52,16 @@ window.$RefreshReg$ = () => {};
 window.$RefreshSig$ = () => (type) => type;`
   : '';
 
-const body = bodyHtml.replaceAll(
-  '<a href="https://registry.liquidglassjs.dev" target="_blank" rel="noreferrer">Registry</a>',
-  `<a href="${registryUrl}">Registry</a>`,
-);
+const body = bodyHtml
+  .replaceAll(
+    '<a href="https://registry.liquidglassjs.dev" target="_blank" rel="noreferrer">Registry</a>',
+    `<a href="${registryUrl}">Registry</a>`,
+  )
+  // The Principle Stash marks (src and srcset) live in public/; base-aware like the registry link.
+  .replaceAll(
+    '/principle-stash-mark-',
+    `${import.meta.env.BASE_URL.replace(/\/$/, '')}/principle-stash-mark-`,
+  );
 ---
 
 <html lang="en" data-theme="dark">
