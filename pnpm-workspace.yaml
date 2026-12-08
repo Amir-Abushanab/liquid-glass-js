@@ -31,3 +31,6 @@ allowBuilds:
   # root `prepare` script (it reads the `simple-git-hooks` config in the root
   # package.json), which doesn't depend on this postinstall.
   simple-git-hooks: false
+permissions:
+  "@liquidglassjs/core":
+    skills: true
