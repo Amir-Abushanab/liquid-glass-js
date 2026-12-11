@@ -1,5 +1,11 @@
 # @liquidglassjs/core
 
+## 0.6.3
+
+### Patch Changes
+
+- [#24](https://github.com/Amir-Abushanab/liquid-glass-js/pull/24) [`e6a85d8`](https://github.com/Amir-Abushanab/liquid-glass-js/commit/e6a85d8e9e84a56e8079322bae79cb6948d78967) Thanks [@Amir-Abushanab](https://github.com/Amir-Abushanab)! - The Astro `<LiquidGlass>` no longer paints its frame against the wrong box before its script runs. The surface, tint and rim are absolutely positioned against the root, and the root only gets a position from `mountGlass`, so server-rendered markup that painted first sized them against the nearest positioned ancestor: under a fixed, full-width header the frame flashed edge to edge on every page load. The adapter now marks its root `data-glass-pending`, the stylesheet gives a pending root `contain: paint` (a containing block that leaves `position` to the consumer), and `mountGlass` removes the marker once it has settled the position. Markup you server-render yourself can carry the same attribute.
+
 ## 0.6.2
 
 ### Patch Changes
