@@ -33,12 +33,16 @@ const {
 const uid = 'ps-glass-' + Math.random().toString(36).slice(2, 9);
 const hasRefract = Astro.slots.has('refract');
 const MARGIN = 28; // bleed so the displacement doesn't sample past the lens rim
+// `data-glass-pending` below: this markup paints before the hoisted script runs, and
+// until mountGlass gives the root a position the layers have no containing block of
+// their own. The stylesheet holds them with it; mountGlass removes it.
 ---
 
 <div
   class:list={['ps-glass', cls]}
   style={`--g-radius:${radius}px; --g-tint:${tint}; --g-margin:${MARGIN}px;`}
   data-glass
+  data-glass-pending
   data-uid={uid}
   data-mode={mode}
   data-backdrop={backdrop}

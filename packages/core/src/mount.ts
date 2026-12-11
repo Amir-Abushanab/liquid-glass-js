@@ -738,6 +738,10 @@ export function mountGlass(root: HTMLElement, opts: GlassOptions = {}): GlassIns
   // `absolute inset-0` glass to zero height, and a renderer with a zero box builds no
   // filter at all.
   if (getComputedStyle(root).position === 'static') root.style.position = 'relative';
+  // Pre-rendered markup holds its layers with `contain: paint` until this point (see
+  // `data-glass-pending` in glass.css). The position above takes over from here, and
+  // unlike the containment it leaves `position: fixed` descendants alone.
+  root.removeAttribute('data-glass-pending');
   if (opts.class) for (const c of opts.class.split(/\s+/).filter(Boolean)) root.classList.add(c);
   root.dataset.glass = '';
   if (!root.dataset.uid) root.dataset.uid = 'ps-glass-' + Math.random().toString(36).slice(2, 9);
