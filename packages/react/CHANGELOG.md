@@ -1,5 +1,12 @@
 # @liquidglassjs/react
 
+## 0.6.3
+
+### Patch Changes
+
+- Updated dependencies [[`e6a85d8`](https://github.com/Amir-Abushanab/liquid-glass-js/commit/e6a85d8e9e84a56e8079322bae79cb6948d78967)]:
+  - @liquidglassjs/core@0.6.3
+
 ## 0.6.2
 
 ### Patch Changes
