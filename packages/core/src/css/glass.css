@@ -24,6 +24,19 @@
   overflow: hidden;
   isolation: isolate;
 }
+/* Markup that ships its layers before mountGlass has run (the Astro adapter, or any
+   server-rendered shell) marks the root `data-glass-pending`. Until the mount sets a
+   position, the root is `static` and the surface, tint and rim below resolve against
+   whichever ancestor IS positioned: under a fixed, full-width header the frame painted
+   edge to edge for as long as the module script took to arrive, on every page load.
+   Paint containment makes the root their containing block without touching `position`,
+   so a consumer's `absolute` still stands, and on a root that already clips and
+   isolates it adds nothing else. It also holds `position: fixed` descendants, which is
+   why it is not the permanent answer: mountGlass drops the attribute once it has
+   settled the position, and with scripting off the frame simply stays correct. */
+:where(.ps-glass[data-glass-pending]) {
+  contain: paint;
+}
 .ps-glass__surface,
 .ps-glass__tint,
 .ps-glass__rim {
